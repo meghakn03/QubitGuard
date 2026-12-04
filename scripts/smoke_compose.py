@@ -1,4 +1,4 @@
-"""Exercise a running Compose app through its public Nginx entrypoint."""
+"""Exercise native or Compose deployment through the public app URL."""
 import json
 import os
 import time
@@ -28,4 +28,25 @@ for _ in range(100):
 assert run['status'] == 'completed', run
 assert b'logical_error_rate' in get(f'/api/experiments/{key}/export?format=csv')
 assert json.loads(get(f'/api/experiments/{key}/export'))['result']['results']
-print(f'Compose smoke passed: Nginx, API, simulation, SQLite and exports ({key})')
+print(f'Application smoke passed: dashboard, API, simulation, SQLite and exports ({key})')
+
+# The same public entrypoint must expose the new calibration laboratory.
+request = urllib.request.Request(BASE + '/api/calibration/runs',
+    data=json.dumps({'name': 'Calibration smoke check', 'seeds': [11], 'steps': 8,
+        'policies': ['none', 'periodic', 'adaptive', 'gp'], 'settings_per_experiment': 17}).encode(),
+    headers={'Content-Type': 'application/json'})
+with urllib.request.urlopen(request, timeout=10) as response:
+    assert response.status == 202
+    key = json.load(response)['id']
+for _ in range(300):
+    run = json.loads(get('/api/calibration/runs/' + key))
+    if run['status'] in ('completed', 'failed'):
+        break
+    time.sleep(0.1)
+assert run['status'] == 'completed', run
+assert len(run['result']['summary']) == 4
+assert all(r['metrics']['calibration_shots'] <= run['config']['shot_budget'] for r in run['result']['replicates'])
+assert b'heldout_validation_error' in get(f'/api/calibration/runs/{key}/export?format=csv')
+assert b'QubitGuard / Calibration benchmark' in get(f'/api/calibration/runs/{key}/export?format=html')
+assert json.loads(get(f'/api/calibration/runs/{key}/export'))['provenance']['data_sha256']
+print(f'Calibration smoke passed: four strategies, physical simulation, fits, SQLite and JSON/CSV/offline HTML ({key})')

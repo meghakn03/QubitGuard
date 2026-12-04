@@ -1,0 +1,10 @@
+{
+  "name": "Calibration CI smoke benchmark",
+  "seeds": [11],
+  "policies": ["none", "periodic", "adaptive", "gp"],
+  "scenario": "jump",
+  "steps": 8,
+  "settings_per_experiment": 17,
+  "shots_per_setting": 64,
+  "shot_budget": 20000
+}

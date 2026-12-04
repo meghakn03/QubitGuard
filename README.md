@@ -2,9 +2,32 @@
 
 # QubitGuard
 
-**Quantum Error Correction Simulator & Decoder Benchmarking Platform**
+**Quantum Calibration, Error Correction & Reproducible Benchmarking Platform**
 
 QubitGuard runs noisy quantum-memory experiments with Stim, predicts logical observable flips with PyMatching and simple baselines, and compares recovery accuracy and CPU decoding throughput in a React dashboard. All simulations run locally; experiment history lives in SQLite.
+
+## New: adaptive quantum calibration lab
+
+Run Rabi, signed Ramsey XY, T1 and Hahn-echo T2 experiments against a drifting QuTiP qubit. Fit shot-noisy measurements with SciPy, optimize drive amplitude/frequency, and compare no recalibration, periodic, uncertainty-triggered and Gaussian-process strategies. Qiskit independently evaluates held-out sequences and gate channels.
+
+Start the complete app without containers:
+
+```sh
+./start.sh --local
+```
+
+Open **[http://localhost:8766](http://localhost:8766)**. The launcher builds React and serves the dashboard, FastAPI, the simulation worker and SQLite together. Python 3.11 and Node.js 22+ are required; the launcher bootstraps missing dependencies. Ctrl+C stops native mode. Docker remains available with `./start.sh` below.
+
+The calibration dashboard provides strategy comparisons, fit curves and intervals, selected measurement delays, shot accounting, empirical interval coverage, recovery metrics, saved history, and JSON/CSV/offline interactive HTML exports. Controllers see measured counts and estimated uncertainty; only the instrument and evaluator see true parameters. All four strategies share drift paths and a calibration shot ceiling; scoring shots are independent and counted separately.
+
+```sh
+source .venv311/bin/activate
+python -m pip install --no-deps -e .
+qubitguard-calibrate benchmarks/calibration-mixed.json --output data/calibration-mixed
+qubitguard-calibrate benchmarks/calibration-steady.json --output data/calibration-steady
+```
+
+Read [the calibration methods and API](docs/calibration.md), [recorded multi-seed results](docs/calibration-results.md), and [validation record](docs/calibration-validation.md). The original QEC workspace remains available in the sidebar. Adaptive policies are benchmarked honestly: fewer shots and lower error are measured outcomes, not guarantees.
 
 ## Run with Docker Compose
 

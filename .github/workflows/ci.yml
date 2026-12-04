@@ -14,10 +14,13 @@ jobs:
       - run: pip install -r requirements.lock && pip install --no-deps -e .
       - run: pytest -q
       - run: qubitguard-benchmark benchmarks/surface-scaling.json --output data/ci-surface.json
+      - run: qubitguard-calibrate benchmarks/calibration-smoke.json --output data/ci-calibration
       - uses: actions/upload-artifact@v4
         with:
           name: surface-benchmark
-          path: data/ci-surface.json
+          path: |
+            data/ci-surface.json
+            data/ci-calibration/
   dashboard:
     runs-on: ubuntu-latest
     steps:

@@ -12,23 +12,28 @@ from fastapi.responses import PlainTextResponse, Response
 from .engine import build_circuit, run_experiment
 from .models import ExperimentConfig
 from .store import Store
+from .calibration.api import calibration_router
 
 logger = logging.getLogger("uvicorn.error.qubitguard")
 
 
 def create_app(db_path=None):
     store = Store(db_path or os.getenv("QUBITGUARD_DB", "data/qubitguard.sqlite"))
+    calibration_store = Store(store.path, table="calibration_runs")
     pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="qec")
     slots = threading.BoundedSemaphore(4)
 
     @asynccontextmanager
     async def lifespan(app):
         store.recover()
+        calibration_store.recover()
         yield
         pool.shutdown(wait=True)
 
-    app = FastAPI(title="QubitGuard", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="QubitGuard", version="0.2.0", lifespan=lifespan)
     app.state.store = store
+    app.state.calibration_store = calibration_store
+    app.include_router(calibration_router(calibration_store, pool, slots))
 
     def execute(key, config):
         try:
@@ -52,7 +57,7 @@ def create_app(db_path=None):
     def health():
         with store.connect() as db:
             db.execute("SELECT 1")
-        return {"status": "ok", "engine": "stim", "version": "0.1.0"}
+        return {"status": "ok", "engine": "stim", "version": "0.2.0", "calibration": "qutip+qiskit"}
 
     @app.post("/api/experiments", status_code=202)
     def create(config: ExperimentConfig):
@@ -98,6 +103,12 @@ def create_app(db_path=None):
             raise HTTPException(422, "Select a distance and noise rate from this experiment")
         return str(build_circuit(config.code, distance, config.rounds, physical_error_rate))
 
+    # Native local mode serves the built dashboard through the same origin.
+    from pathlib import Path
+    from fastapi.staticfiles import StaticFiles
+    dist = Path(os.getenv("QUBITGUARD_FRONTEND_DIST", str(Path(__file__).resolve().parents[2] / "frontend" / "dist")))
+    if dist.is_dir():
+        app.mount("/", StaticFiles(directory=dist, html=True), name="dashboard")
     return app
 
 

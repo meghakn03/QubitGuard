@@ -1,0 +1,11 @@
+{
+  "name": "Mixed drift: calibration policy benchmark",
+  "seeds": [11, 23, 37],
+  "policies": ["none", "periodic", "adaptive", "gp"],
+  "scenario": "mixed",
+  "steps": 16,
+  "periodic_interval": 4,
+  "settings_per_experiment": 25,
+  "shots_per_setting": 64,
+  "shot_budget": 40000
+}

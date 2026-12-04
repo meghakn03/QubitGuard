@@ -1,0 +1,1092 @@
+{
+  "benchmarks": [
+    {
+      "config": {
+        "name": "Mixed drift: calibration policy benchmark",
+        "seeds": [
+          11,
+          23,
+          37
+        ],
+        "policies": [
+          "none",
+          "periodic",
+          "adaptive",
+          "gp"
+        ],
+        "scenario": "mixed",
+        "steps": 16,
+        "periodic_interval": 4,
+        "settings_per_experiment": 25,
+        "shots_per_setting": 64,
+        "monitor_shots": 64,
+        "validation_shots": 128,
+        "evaluation_shots": 256,
+        "shot_budget": 40000,
+        "nominal_rabi_mhz": 5.0,
+        "t1_us": 60,
+        "t2_echo_us": 45,
+        "inhomogeneous_sigma_mhz": 0.008,
+        "readout_error": 0.01,
+        "frequency_tolerance_mhz": 0.008,
+        "amplitude_tolerance": 0.025
+      },
+      "summary": [
+        {
+          "policy": "none",
+          "label": "No recalibration",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 0.0,
+              "confidence_interval": [
+                0.0,
+                0.0
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.014792354424307973,
+              "confidence_interval": [
+                0.014788712262957108,
+                0.014795996585658838
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.15407307942708334,
+              "confidence_interval": [
+                0.14606110860569493,
+                0.16208505024847175
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.04396833796469516,
+              "confidence_interval": [
+                0.042445638003682,
+                0.04549103792570832
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.09201202095246312,
+              "confidence_interval": [
+                0.09201202095246312,
+                0.09201202095246312
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.0,
+              "confidence_interval": [
+                0.0,
+                0.0
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 0,
+            "flagged_fits": 0,
+            "coverage": {},
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        },
+        {
+          "policy": "periodic",
+          "label": "Periodic",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 36096.0,
+              "confidence_interval": [
+                36096.0,
+                36096.0
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.0035754896756332033,
+              "confidence_interval": [
+                -0.0033600475512115925,
+                0.010511026902477998
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.043619791666666664,
+              "confidence_interval": [
+                -0.0172228729885964,
+                0.10446245632192973
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.016162518249268797,
+              "confidence_interval": [
+                0.006256142668539046,
+                0.02606889382999855
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.035777059024581184,
+              "confidence_interval": [
+                -0.016365155612348435,
+                0.08791927366151081
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.4583333333333333,
+              "confidence_interval": [
+                0.22117189373353585,
+                0.6954947729331308
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 48,
+            "flagged_fits": 5,
+            "coverage": {
+              "t1.t1_us": {
+                "covered": 11,
+                "total": 12,
+                "valid_fits": 7
+              },
+              "echo.t2_echo_us": {
+                "covered": 12,
+                "total": 12,
+                "valid_fits": 12
+              },
+              "ramsey.detuning_mhz": {
+                "covered": 11,
+                "total": 12,
+                "valid_fits": 12
+              },
+              "rabi.rabi_mhz": {
+                "covered": 11,
+                "total": 12,
+                "valid_fits": 12
+              },
+              "ramsey.sigma_mhz": {
+                "covered": 12,
+                "total": 12,
+                "valid_fits": 12
+              }
+            },
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        },
+        {
+          "policy": "adaptive",
+          "label": "Uncertainty-triggered",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 36160.0,
+              "confidence_interval": [
+                23217.620588913618,
+                49102.37941108638
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.002718936868779276,
+              "confidence_interval": [
+                -3.2694980505717196e-05,
+                0.005470568718064269
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.036722819010416664,
+              "confidence_interval": [
+                0.010942856696386411,
+                0.06250278132444692
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.014168678891985228,
+              "confidence_interval": [
+                0.011823568656148382,
+                0.016513789127822073
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.03129671315242174,
+              "confidence_interval": [
+                0.006485483167987523,
+                0.05610794313685595
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.3541666666666667,
+              "confidence_interval": [
+                0.030970103382775283,
+                0.6773632299505581
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 44,
+            "flagged_fits": 5,
+            "coverage": {
+              "t1.t1_us": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 6
+              },
+              "echo.t2_echo_us": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              },
+              "ramsey.detuning_mhz": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              },
+              "rabi.rabi_mhz": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              },
+              "ramsey.sigma_mhz": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              }
+            },
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        },
+        {
+          "policy": "gp",
+          "label": "Gaussian process",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 36160.0,
+              "confidence_interval": [
+                23217.620588913618,
+                49102.37941108638
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.0025980163930601785,
+              "confidence_interval": [
+                -0.0004216441426363538,
+                0.005617676928756711
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.034952799479166664,
+              "confidence_interval": [
+                0.006283302640589603,
+                0.06362229631774373
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.013585272251229729,
+              "confidence_interval": [
+                0.009311049096258921,
+                0.017859495406200535
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.02976999427548263,
+              "confidence_interval": [
+                0.00151734769148398,
+                0.05802264085948128
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.4375,
+              "confidence_interval": [
+                0.026724337016973243,
+                0.8482756629830268
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 44,
+            "flagged_fits": 4,
+            "coverage": {
+              "t1.t1_us": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 7
+              },
+              "echo.t2_echo_us": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              },
+              "ramsey.detuning_mhz": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              },
+              "rabi.rabi_mhz": {
+                "covered": 11,
+                "total": 11,
+                "valid_fits": 11
+              },
+              "ramsey.sigma_mhz": {
+                "covered": 10,
+                "total": 11,
+                "valid_fits": 11
+              }
+            },
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        }
+      ],
+      "paired_comparisons": [
+        {
+          "policy": "none",
+          "reference": "periodic",
+          "differences": {
+            "calibration_shots": {
+              "mean": -36096.0,
+              "confidence_interval": [
+                -36096.0,
+                -36096.0
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.01121686474867477,
+              "confidence_interval": [
+                0.004283266903876831,
+                0.018150462593472708
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.11045328776041667,
+              "confidence_interval": [
+                0.052814585288102484,
+                0.16809199023273086
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.027805819715426363,
+              "confidence_interval": [
+                0.017453637670566242,
+                0.038158001760286483
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.05623496192788194,
+              "confidence_interval": [
+                0.0040927472909523185,
+                0.10837717656481155
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": -0.4583333333333333,
+              "confidence_interval": [
+                -0.6954947729331308,
+                -0.22117189373353585
+              ],
+              "n": 3
+            }
+          },
+          "direction": "Negative differences mean fewer shots/errors; positive target_fraction differences mean better tracking"
+        },
+        {
+          "policy": "adaptive",
+          "reference": "periodic",
+          "differences": {
+            "calibration_shots": {
+              "mean": 64.0,
+              "confidence_interval": [
+                -12878.379411086382,
+                13006.379411086382
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": -0.0008565528068539274,
+              "confidence_interval": [
+                -0.0050475656595092636,
+                0.0033344600458014087
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": -0.00689697265625,
+              "confidence_interval": [
+                -0.04196966825953589,
+                0.028175722947035887
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": -0.0019938393572835663,
+              "confidence_interval": [
+                -0.01078079431702624,
+                0.0067931156024591075
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": -0.004480345872159441,
+              "confidence_interval": [
+                -0.032134194816985436,
+                0.02317350307266655
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": -0.10416666666666667,
+              "confidence_interval": [
+                -0.6494169751126121,
+                0.4410836417792788
+              ],
+              "n": 3
+            }
+          },
+          "direction": "Negative differences mean fewer shots/errors; positive target_fraction differences mean better tracking"
+        },
+        {
+          "policy": "gp",
+          "reference": "periodic",
+          "differences": {
+            "calibration_shots": {
+              "mean": 64.0,
+              "confidence_interval": [
+                -12878.379411086382,
+                13006.379411086382
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": -0.0009774732825730246,
+              "confidence_interval": [
+                -0.005009904032503525,
+                0.003054957467357476
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": -0.0086669921875,
+              "confidence_interval": [
+                -0.042343301649954014,
+                0.025009317274954014
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": -0.0025772459980390647,
+              "confidence_interval": [
+                -0.01299933825870063,
+                0.0078448462626225
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": -0.006007064749098553,
+              "confidence_interval": [
+                -0.03300107211080832,
+                0.020986942612611217
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": -0.020833333333333332,
+              "confidence_interval": [
+                -0.6483035230884633,
+                0.6066368564217965
+              ],
+              "n": 3
+            }
+          },
+          "direction": "Negative differences mean fewer shots/errors; positive target_fraction differences mean better tracking"
+        }
+      ],
+      "provenance": {
+        "engine_version": "calibration-1",
+        "data_sha256": "deeec395e86b777c6aeb610a3c0937fef365e7f8673b6003550f15e40b6572b4",
+        "elapsed_seconds": 3.3046433749841526,
+        "python": "3.11.15",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "versions": {
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "qutip": "5.3.1",
+          "qiskit": "2.6.3",
+          "scikit-learn": "1.9.1"
+        },
+        "physics": "Rotating-frame single-qubit Lindblad dynamics; ideal preparation/analysis/echo pulses; symmetric readout flips; exact Gaussian ensemble envelope for Ramsey only",
+        "budget": "Per policy per seed: fitting + monitoring + before/after update verification; independent evaluation shots reported separately",
+        "intervals": "Summary and paired differences: 95% Student-t across seeds, unclipped; single-seed intervals unavailable. Fits: approximate conditional local covariance.",
+        "truth_access": "Controller consumes shot counts and estimates only. Hidden truth is available only to the physical instrument and offline evaluator.",
+        "gate_metric": "Exact simulated average X-pi gate infidelity via QuTiP channel and Qiskit SuperOp; not randomized benchmarking or hardware latency",
+        "limitations": [
+          "Quasi-static inhomogeneous broadening is applied to Ramsey characterization, not pulse-channel validation.",
+          "Adaptive methods may spend more shots or perform worse; no strategy is guaranteed to win.",
+          "Verification rejects a statistically clear regression, not every possible degradation.",
+          "Fit intervals condition on nuisance estimates and do not establish joint or empirical coverage."
+        ]
+      }
+    },
+    {
+      "config": {
+        "name": "Stationary device: unnecessary recalibration cost",
+        "seeds": [
+          11,
+          23,
+          37
+        ],
+        "policies": [
+          "none",
+          "periodic",
+          "adaptive",
+          "gp"
+        ],
+        "scenario": "steady",
+        "steps": 16,
+        "periodic_interval": 4,
+        "settings_per_experiment": 25,
+        "shots_per_setting": 64,
+        "monitor_shots": 64,
+        "validation_shots": 128,
+        "evaluation_shots": 256,
+        "shot_budget": 40000,
+        "nominal_rabi_mhz": 5.0,
+        "t1_us": 60,
+        "t2_echo_us": 45,
+        "inhomogeneous_sigma_mhz": 0.008,
+        "readout_error": 0.01,
+        "frequency_tolerance_mhz": 0.008,
+        "amplitude_tolerance": 0.025
+      },
+      "summary": [
+        {
+          "policy": "none",
+          "label": "No recalibration",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 0.0,
+              "confidence_interval": [
+                0.0,
+                0.0
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.017317357501277608,
+              "confidence_interval": [
+                0.017317357501277608,
+                0.017317357501277608
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.17533365885416666,
+              "confidence_interval": [
+                0.1649288179408987,
+                0.18573849976743462
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.025000000000000005,
+              "confidence_interval": [
+                0.024999999999999994,
+                0.025000000000000015
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.10000000000000009,
+              "confidence_interval": [
+                0.10000000000000009,
+                0.10000000000000009
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.0,
+              "confidence_interval": [
+                0.0,
+                0.0
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 0,
+            "flagged_fits": 0,
+            "coverage": {},
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        },
+        {
+          "policy": "periodic",
+          "label": "Periodic",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 36096.0,
+              "confidence_interval": [
+                36096.0,
+                36096.0
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.002423201926572638,
+              "confidence_interval": [
+                -0.003412581663148624,
+                0.0082589855162939
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.030741373697916668,
+              "confidence_interval": [
+                -0.02596569034066438,
+                0.08744843773649771
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.004739682534770893,
+              "confidence_interval": [
+                -0.012180515964291736,
+                0.02165988103383352
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.020233898709401944,
+              "confidence_interval": [
+                -0.0445044196612142,
+                0.08497221708001808
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.9166666666666666,
+              "confidence_interval": [
+                0.558112272520878,
+                1.2752210608124552
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 48,
+            "flagged_fits": 7,
+            "coverage": {
+              "t1.t1_us": {
+                "covered": 11,
+                "total": 12,
+                "valid_fits": 6
+              },
+              "echo.t2_echo_us": {
+                "covered": 12,
+                "total": 12,
+                "valid_fits": 12
+              },
+              "ramsey.detuning_mhz": {
+                "covered": 9,
+                "total": 12,
+                "valid_fits": 11
+              },
+              "rabi.rabi_mhz": {
+                "covered": 11,
+                "total": 12,
+                "valid_fits": 12
+              },
+              "ramsey.sigma_mhz": {
+                "covered": 12,
+                "total": 12,
+                "valid_fits": 11
+              }
+            },
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        },
+        {
+          "policy": "adaptive",
+          "label": "Uncertainty-triggered",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 27136.0,
+              "confidence_interval": [
+                14193.620588913618,
+                40078.37941108638
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.0017373287121201138,
+              "confidence_interval": [
+                -0.0012076322567215914,
+                0.004682289680961819
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.0244140625,
+              "confidence_interval": [
+                -0.0049622363881888926,
+                0.05379036138818889
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.0037166706016274528,
+              "confidence_interval": [
+                -0.007900479331186042,
+                0.015333820534440948
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.015023766932179253,
+              "confidence_interval": [
+                -0.029659379403679353,
+                0.059706913268037856
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.9583333333333334,
+              "confidence_interval": [
+                0.7790561362604391,
+                1.1376105304062276
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 32,
+            "flagged_fits": 5,
+            "coverage": {
+              "t1.t1_us": {
+                "covered": 8,
+                "total": 8,
+                "valid_fits": 5
+              },
+              "echo.t2_echo_us": {
+                "covered": 8,
+                "total": 8,
+                "valid_fits": 7
+              },
+              "ramsey.detuning_mhz": {
+                "covered": 6,
+                "total": 8,
+                "valid_fits": 7
+              },
+              "rabi.rabi_mhz": {
+                "covered": 8,
+                "total": 8,
+                "valid_fits": 8
+              },
+              "ramsey.sigma_mhz": {
+                "covered": 7,
+                "total": 8,
+                "valid_fits": 7
+              }
+            },
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        },
+        {
+          "policy": "gp",
+          "label": "Gaussian process",
+          "metrics": {
+            "calibration_shots": {
+              "mean": 24128.0,
+              "confidence_interval": [
+                11185.620588913618,
+                37070.37941108638
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.0017373287121201138,
+              "confidence_interval": [
+                -0.0012076322567215914,
+                0.004682289680961819
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.0244140625,
+              "confidence_interval": [
+                -0.0049622363881888926,
+                0.05379036138818889
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.0037166706016274528,
+              "confidence_interval": [
+                -0.007900479331186042,
+                0.015333820534440948
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.015023766932179253,
+              "confidence_interval": [
+                -0.029659379403679353,
+                0.059706913268037856
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.9583333333333334,
+              "confidence_interval": [
+                0.7790561362604391,
+                1.1376105304062276
+              ],
+              "n": 3
+            }
+          },
+          "fit_diagnostics": {
+            "total_fits": 28,
+            "flagged_fits": 4,
+            "coverage": {
+              "t1.t1_us": {
+                "covered": 7,
+                "total": 7,
+                "valid_fits": 4
+              },
+              "echo.t2_echo_us": {
+                "covered": 7,
+                "total": 7,
+                "valid_fits": 7
+              },
+              "ramsey.detuning_mhz": {
+                "covered": 5,
+                "total": 7,
+                "valid_fits": 6
+              },
+              "rabi.rabi_mhz": {
+                "covered": 7,
+                "total": 7,
+                "valid_fits": 7
+              },
+              "ramsey.sigma_mhz": {
+                "covered": 7,
+                "total": 7,
+                "valid_fits": 6
+              }
+            },
+            "interpretation": "Descriptive coverage at adaptively selected calibration events, including flagged fits; repeated fits are correlated. This is not a certification of nominal 95% coverage."
+          }
+        }
+      ],
+      "paired_comparisons": [
+        {
+          "policy": "none",
+          "reference": "periodic",
+          "differences": {
+            "calibration_shots": {
+              "mean": -36096.0,
+              "confidence_interval": [
+                -36096.0,
+                -36096.0
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": 0.01489415557470497,
+              "confidence_interval": [
+                0.009058371984983708,
+                0.020729939164426232
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": 0.14459228515625,
+              "confidence_interval": [
+                0.08642225257133004,
+                0.20276231774116996
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": 0.02026031746522911,
+              "confidence_interval": [
+                0.0033401189661664797,
+                0.03718051596429174
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": 0.07976610129059815,
+              "confidence_interval": [
+                0.015027782919982025,
+                0.14450441966121427
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": -0.9166666666666666,
+              "confidence_interval": [
+                -1.2752210608124552,
+                -0.558112272520878
+              ],
+              "n": 3
+            }
+          },
+          "direction": "Negative differences mean fewer shots/errors; positive target_fraction differences mean better tracking"
+        },
+        {
+          "policy": "adaptive",
+          "reference": "periodic",
+          "differences": {
+            "calibration_shots": {
+              "mean": -8960.0,
+              "confidence_interval": [
+                -21902.379411086382,
+                3982.379411086382
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": -0.000685873214452524,
+              "confidence_interval": [
+                -0.0035772985256529916,
+                0.002205552096747944
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": -0.006327311197916667,
+              "confidence_interval": [
+                -0.03370646551219615,
+                0.02105184311636282
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": -0.0010230119331434398,
+              "confidence_interval": [
+                -0.0064387150497774185,
+                0.0043926911834905385
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": -0.00521013177722269,
+              "confidence_interval": [
+                -0.025647571161538707,
+                0.01522730760709333
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.041666666666666664,
+              "confidence_interval": [
+                -0.13761053040622762,
+                0.22094386373956093
+              ],
+              "n": 3
+            }
+          },
+          "direction": "Negative differences mean fewer shots/errors; positive target_fraction differences mean better tracking"
+        },
+        {
+          "policy": "gp",
+          "reference": "periodic",
+          "differences": {
+            "calibration_shots": {
+              "mean": -11968.0,
+              "confidence_interval": [
+                -24910.379411086382,
+                974.3794110863819
+              ],
+              "n": 3
+            },
+            "mean_gate_infidelity": {
+              "mean": -0.000685873214452524,
+              "confidence_interval": [
+                -0.0035772985256529916,
+                0.002205552096747944
+              ],
+              "n": 3
+            },
+            "mean_validation_error": {
+              "mean": -0.006327311197916667,
+              "confidence_interval": [
+                -0.03370646551219615,
+                0.02105184311636282
+              ],
+              "n": 3
+            },
+            "frequency_rmse_mhz": {
+              "mean": -0.0010230119331434398,
+              "confidence_interval": [
+                -0.0064387150497774185,
+                0.0043926911834905385
+              ],
+              "n": 3
+            },
+            "amplitude_rmse": {
+              "mean": -0.00521013177722269,
+              "confidence_interval": [
+                -0.025647571161538707,
+                0.01522730760709333
+              ],
+              "n": 3
+            },
+            "target_fraction": {
+              "mean": 0.041666666666666664,
+              "confidence_interval": [
+                -0.13761053040622762,
+                0.22094386373956093
+              ],
+              "n": 3
+            }
+          },
+          "direction": "Negative differences mean fewer shots/errors; positive target_fraction differences mean better tracking"
+        }
+      ],
+      "provenance": {
+        "engine_version": "calibration-1",
+        "data_sha256": "e34058d02abdd594b4a822953be58f4d3750eb11717b6be0c322e125afd96636",
+        "elapsed_seconds": 2.2909064170671627,
+        "python": "3.11.15",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "versions": {
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "qutip": "5.3.1",
+          "qiskit": "2.6.3",
+          "scikit-learn": "1.9.1"
+        },
+        "physics": "Rotating-frame single-qubit Lindblad dynamics; ideal preparation/analysis/echo pulses; symmetric readout flips; exact Gaussian ensemble envelope for Ramsey only",
+        "budget": "Per policy per seed: fitting + monitoring + before/after update verification; independent evaluation shots reported separately",
+        "intervals": "Summary and paired differences: 95% Student-t across seeds, unclipped; single-seed intervals unavailable. Fits: approximate conditional local covariance.",
+        "truth_access": "Controller consumes shot counts and estimates only. Hidden truth is available only to the physical instrument and offline evaluator.",
+        "gate_metric": "Exact simulated average X-pi gate infidelity via QuTiP channel and Qiskit SuperOp; not randomized benchmarking or hardware latency",
+        "limitations": [
+          "Quasi-static inhomogeneous broadening is applied to Ramsey characterization, not pulse-channel validation.",
+          "Adaptive methods may spend more shots or perform worse; no strategy is guaranteed to win.",
+          "Verification rejects a statistically clear regression, not every possible degradation.",
+          "Fit intervals condition on nuisance estimates and do not establish joint or empirical coverage."
+        ]
+      }
+    }
+  ]
+}

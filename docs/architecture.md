@@ -33,3 +33,8 @@ On startup, queued/running records are marked failed with an interruption explan
 The FastAPI interactive reference is `/docs` on the backend and `/openapi.json` contains the schema. Request validation errors return 422, missing experiments 404, and premature exports 409. Errors in a simulation are logged with the experiment ID; the client gets a concise failure message. A run completion log includes duration. Run Uvicorn with `--log-level info` to see HTTP access logs. This is basic observability rather than a metrics/tracing service.
 
 JSON exports retain the 64-bit sampler seed as a JSON integer. Use Python to read these seeds without rounding; JavaScript numeric parsing may lose precision. The configuration's root seed is a 32-bit integer and is safe to read in JavaScript. CSV exports include per-cell seeds as text.
+
+
+## Calibration extension (0.2)
+
+A separate `calibration_runs` SQLite table shares the worker and queue admission limit with QEC experiments. The calibration module adds QuTiP physical dynamics, SciPy fitting/control optimization, scikit-learn drift estimation, Qiskit channel evaluation, and offline Plotly reports. The React calibration lab is the default view; the original error-correction workspace is accessible from the sidebar. See [calibration methods, API, and limitations](calibration.md). Native mode serves built dashboard files from FastAPI; Docker continues to use Nginx.

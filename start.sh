@@ -3,6 +3,9 @@
 set -eu
 cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 
+if [ "${1:-}" = "--local" ]; then
+    exec ./start-local.sh
+fi
 if ! command -v docker >/dev/null 2>&1; then
     echo "Docker is required. Install and start Docker Desktop, then run ./start.sh again." >&2
     exit 1
