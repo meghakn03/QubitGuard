@@ -1,10 +1,10 @@
-**Tech stack:** Python, Stim, PyMatching, FastAPI, React, TypeScript, Tailwind CSS, Plotly, SQLite, Docker Compose
+**Tech stack:** Python, QuTiP, Qiskit, Stim, PyMatching, SciPy, NumPy, scikit-learn, FastAPI, React, TypeScript, Tailwind CSS, Plotly, SQLite, pytest, GitHub Actions and Docker Compose
 
 # QubitGuard
 
 **Quantum Calibration, Error Correction & Reproducible Benchmarking Platform**
 
-QubitGuard runs noisy quantum-memory experiments with Stim, predicts logical observable flips with PyMatching and simple baselines, and compares recovery accuracy and CPU decoding throughput in a React dashboard. All simulations run locally; experiment history lives in SQLite.
+QubitGuard combines simulated quantum calibration with error-correction benchmarking. The calibration lab fits Rabi, Ramsey XY, T1 and T2 echo measurements, optimizes drive settings, and compares drift-recovery policies. The QEC workspace uses Stim, PyMatching and baseline decoders to compare logical recovery and CPU decoding throughput. Both workflows run locally through a React dashboard and FastAPI, with persistent SQLite histories.
 
 ## New: adaptive quantum calibration lab
 
@@ -103,7 +103,7 @@ docker compose config --quiet
 
 The same simulation path powers the CLI and API. Decoders receive identical shots within each parameter cell. Root seed, per-cell sampler seed, package versions, platform, batch size and noise model are exported. For exact samples, use the same Stim environment and batching; seeds do not guarantee cross-platform identical samples. CPU timings vary with load.
 
-Tests cover noiseless memories for all code families, exhaustive majority-decoder bit patterns, known single-error recovery, an analytic binomial cross-check, matched-shot reproducibility, validation, persistent API lifecycle and export formats. GitHub Actions runs scientific/API tests, a surface benchmark, the TypeScript production build and container builds.
+All 38 scientific and API tests passed in the calibration-extension validation. Coverage includes noiseless QEC memories, exhaustive majority decoding, analytic cross-checks, signed Ramsey detuning, Lindblad decay limits, T1/T2 recovery, gate fidelity, shot budgets, flagged-fit rejection, reproducibility, persistent jobs and report exports. The frontend build and public-URL smoke checks passed. GitHub Actions is configured to run the tests, QEC and calibration benchmarks, the TypeScript build, container builds and the shared application smoke check; remote CI was not run in this session. See [the calibration validation record](docs/calibration-validation.md) for environment details and limits.
 
 ## Learn and inspect
 
@@ -113,9 +113,10 @@ Tests cover noiseless memories for all code families, exhaustive majority-decode
 - [Deltakit extension investigation](docs/deltakit.md): optional local tooling exploration and acceptance criteria. Deltakit is not integrated into the core benchmark or validated dependency lock.
 
 ```text
-backend/qubitguard/    simulation engine, models, API, storage, CLI
+backend/qubitguard/    QEC engine, models, API, storage, CLI
+  calibration/        QuTiP physics, fits, policies, reports and benchmark CLI
 backend/tests/         scientific and API correctness tests
-frontend/src/          React dashboard, Plotly charts, syndrome explorer
+frontend/src/          calibration lab, QEC dashboard, Plotly charts and syndrome explorer
 benchmarks/            reproducible configurations and actual results
 notebooks/             executed learning notebook
 scripts/               notebook generation
@@ -126,4 +127,4 @@ scripts/               notebook generation
 
 This is a single-user simulation and benchmarking project. It is not a real-time quantum control system, a production decoder service, or a hardware benchmark. Repetition protects bit flips only. Surface decoding uses graphlike decomposition without correlation-aware matching. The reported rate is per whole memory experiment, not per round. Timing percentiles describe **batch averages**, not single-shot tails. The API queue is bounded and in-memory; interrupted jobs are marked failed rather than resumed. There is no authentication or distributed worker coordination, so keep deployment local.
 
-Primary tools: [Stim](https://github.com/quantumlib/Stim), [PyMatching](https://pymatching.readthedocs.io/en/stable/), [Deltakit](https://github.com/Deltakit/deltakit), FastAPI, React, TypeScript, Tailwind, Plotly and SQLite. MIT license; dependencies retain their own licenses.
+Primary tools: Python, [QuTiP](https://qutip.org/), [Qiskit](https://quantum.cloud.ibm.com/docs/en/api/qiskit), [Stim](https://github.com/quantumlib/Stim), [PyMatching](https://pymatching.readthedocs.io/en/stable/), SciPy, NumPy, scikit-learn, FastAPI, React, TypeScript, Tailwind CSS, Plotly, SQLite, pytest, GitHub Actions and Docker Compose. Deltakit remains a documented optional extension. MIT license; dependencies retain their own licenses.
